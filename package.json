@@ -1,0 +1,60 @@
+{
+  "name": "@nakopay/sdk",
+  "version": "0.1.0",
+  "description": "Official NakoPay SDK for Node.js and TypeScript. Accept Bitcoin, Lightning, Litecoin, Monero and more with a Stripe-style API.",
+  "keywords": [
+    "nakopay",
+    "bitcoin",
+    "lightning",
+    "crypto",
+    "payments",
+    "btcpay",
+    "monero",
+    "litecoin",
+    "invoices",
+    "webhooks"
+  ],
+  "homepage": "https://nakopay.com/docs/sdk/node",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NakoPayHQ/sdk-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NakoPayHQ/sdk-node/issues"
+  },
+  "license": "MIT",
+  "author": "NakoPay <support@nakopay.com>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --sourcemap",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}
